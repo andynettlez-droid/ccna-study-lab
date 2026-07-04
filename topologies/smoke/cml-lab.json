@@ -1,0 +1,122 @@
+{
+  "schema": "ccna-study.cml-lab.v1",
+  "id": "smoke",
+  "title": "ccna-smoke",
+  "description": "Phase 1 Cisco-fidelity smoke lab: two IOL routers and one IOL-L2 switch inside CML-Free.",
+  "provider": "cml-free",
+  "limits": {
+    "maxCountedNodes": 5
+  },
+  "nodes": [
+    {
+      "id": "r1",
+      "label": "r1",
+      "node_definition": "iol",
+      "x": -300,
+      "y": 0,
+      "role": "router",
+      "configuration": "hostname r1\nno ip domain lookup\n!\ninterface Ethernet0/0\n description to sw1\n ip address 10.0.10.1 255.255.255.0\n no shutdown\n!\nline console 0\n exec-timeout 0 0\n logging synchronous\n!\nend\n",
+      "read_commands": [
+        "show ip interface brief",
+        "ping 10.0.10.2"
+      ]
+    },
+    {
+      "id": "sw1",
+      "label": "sw1",
+      "node_definition": "iol-l2",
+      "x": 0,
+      "y": 0,
+      "role": "switch",
+      "configuration": "hostname sw1\nno ip domain lookup\n!\nvlan 10\n name SMOKE\n!\ninterface Ethernet0/0\n description to r1\n switchport mode access\n switchport access vlan 10\n no shutdown\n!\ninterface Ethernet0/1\n description to r2\n switchport mode access\n switchport access vlan 10\n no shutdown\n!\nline console 0\n exec-timeout 0 0\n logging synchronous\n!\nend\n",
+      "read_commands": [
+        "show vlan brief",
+        "show interfaces status"
+      ]
+    },
+    {
+      "id": "r2",
+      "label": "r2",
+      "node_definition": "iol",
+      "x": 300,
+      "y": 0,
+      "role": "router",
+      "configuration": "hostname r2\nno ip domain lookup\n!\ninterface Ethernet0/0\n description to sw1\n ip address 10.0.10.2 255.255.255.0\n no shutdown\n!\nline console 0\n exec-timeout 0 0\n logging synchronous\n!\nend\n",
+      "read_commands": [
+        "show ip interface brief",
+        "ping 10.0.10.1"
+      ]
+    }
+  ],
+  "links": [
+    {
+      "id": "r1-sw1",
+      "a": "r1",
+      "b": "sw1"
+    },
+    {
+      "id": "sw1-r2",
+      "a": "sw1",
+      "b": "r2"
+    }
+  ],
+  "validate": {
+    "interfaces": [
+      {
+        "node": "r1",
+        "interface": "Ethernet0/0",
+        "ip_address": "10.0.10.1",
+        "status": "up",
+        "protocol": "up"
+      },
+      {
+        "node": "r2",
+        "interface": "Ethernet0/0",
+        "ip_address": "10.0.10.2",
+        "status": "up",
+        "protocol": "up"
+      }
+    ],
+    "vlans": [
+      {
+        "node": "sw1",
+        "vlan": 10,
+        "status": "active",
+        "ports": [
+          "Et0/0",
+          "Et0/1"
+        ]
+      }
+    ],
+    "interface_status": [
+      {
+        "node": "sw1",
+        "port": "Et0/0",
+        "status": "connected",
+        "vlan": "10"
+      },
+      {
+        "node": "sw1",
+        "port": "Et0/1",
+        "status": "connected",
+        "vlan": "10"
+      }
+    ],
+    "pings": [
+      {
+        "node": "r1",
+        "target": "10.0.10.2",
+        "min_success_rate": 80
+      },
+      {
+        "node": "r2",
+        "target": "10.0.10.1",
+        "min_success_rate": 80
+      }
+    ]
+  },
+  "phaseGate": {
+    "requires": "phase-0.2-cisco-boot-proof",
+    "evidenceFile": "env/images.md"
+  }
+}

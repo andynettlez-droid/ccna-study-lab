@@ -1,0 +1,13 @@
+{
+  "name": "ccna-study-lab",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Local tooling for the CCNA automation lab course.",
+  "scripts": {
+    "test": "node --test ./lib/labctl/labctl.test.mjs ./06-tools/cml/cml-safety.test.mjs"
+  },
+  "dependencies": {
+    "ssh2": "1.17.0"
+  }
+}

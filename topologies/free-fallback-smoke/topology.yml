@@ -1,0 +1,9 @@
+---
+name: frr_smoke
+provider: clab
+
+defaults:
+  device: frr
+
+nodes:
+  r1:

@@ -1,0 +1,26 @@
+node_modules/
+.env
+.env.*
+
+# CML and downloaded lab/runtime artifacts
+env/cml-free-downloads/
+*.ova
+*.iso
+*.qcow2
+*.zip
+*.pkt
+*.mp3
+*.log
+*.pid
+
+# Generated local state
+00-dashboard/
+.codex-remote-attachments/
+.pytest_cache/
+coverage/
+
+# OS/editor noise
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

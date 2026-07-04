@@ -1,0 +1,23 @@
+---
+name: ccna_template
+provider: clab
+version: ">= 1.6.3"
+
+defaults:
+  device: frr
+
+nodes:
+  r1:
+  r2:
+
+links:
+  - r1-r2
+
+validate:
+  placeholder:
+    description: Replace this with a real outcome check.
+    nodes: [ r1 ]
+    devices: [ linux ]
+    exec: echo template
+    valid: |
+      "template" in stdout
